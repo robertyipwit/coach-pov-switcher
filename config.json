@@ -1,0 +1,14 @@
+{
+  "players": [
+    { "name": "Trent",     "source": "NE-22012026135" },
+    { "name": "Nate",      "source": "NE-22012026139" },
+    { "name": "Eduardo",   "source": "SATO-COMPUTAH" },
+    { "name": "Francisco", "source": "CAPS" },
+    { "name": "Hyun-min",  "source": "DESKTOP-CKSFGSB" }
+  ],
+  "extra_ips": "",
+  "keep_all_warm": true,
+  "start_fullscreen": true,
+  "always_show_name": true,
+  "hud_seconds": 1.5
+}

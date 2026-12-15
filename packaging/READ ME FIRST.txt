@@ -1,0 +1,31 @@
+COACH POV SWITCHER
+==================
+
+Start: double-click CoachPOVSwitcher.exe
+Try the keys with fake feeds first: double-click "Try demo.bat"
+
+The first time, Windows may say "Windows protected your PC".
+Click "More info", then "Run anyway". You only need to do this once.
+
+KEYS
+  Right / Left arrow     next / previous player
+  1 - 5                  jump to a player
+  Space                  ALL LIVE (instant switching) / ECO (less internet and PC load)
+  Backspace              back to the last player you watched
+  H                      keep the player bar on screen
+  S                      list the video feeds the app can see
+  F                      full screen on / off
+  Esc                    quit
+
+Presentation clickers (Page Up / Page Down) also switch players.
+
+STATUS LIGHTS
+  Cyan = live    Amber = connecting    Red = no signal    Grey = standby (Eco)
+
+WATCHING FROM OUTSIDE THE FACILITY
+  Start NDI Bridge in Join mode first (settings from the team), then this app.
+  On a slower connection, press Space for Eco mode.
+
+IF A PLAYER SHOWS "NO SIGNAL"
+  Press S to see the feed names. If a name looks different, open config.json
+  (Notepad is fine), change that player's "source", save, and restart the app.

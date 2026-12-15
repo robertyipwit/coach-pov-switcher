@@ -1,6 +1,6 @@
 # Coach POV Switcher
 
-A full-screen viewer for the five players' NDI feeds. Use the arrow keys to move between players. By default the switch is instant because all five feeds stay connected in the background. Press **Space** for Eco mode, which receives only the player on screen to save load.
+A full-screen viewer for the five players' NDI feeds. Use the arrow keys to move between players. By default it runs in **Eco** mode: only the player on screen is received, which keeps internet and PC load low, and a switch takes a second or two. Press **Space** for **All live**, which keeps all five feeds connected so switching is instant.
 
 ## Keys
 
@@ -46,7 +46,7 @@ Other settings:
 | Setting | Default | What it does |
 |---|---|---|
 | `extra_ips` | `""` | Comma-separated IPs of the player PCs. Use it if feeds don't show up because the PCs are on a different subnet or discovery is blocked. |
-| `keep_all_warm` | `true` | Sets the mode the app starts in: `true` = All live, `false` = Eco. Press Space to switch while it's running. |
+| `keep_all_warm` | `false` | Sets the mode the app starts in: `false` = Eco, `true` = All live. Press Space to switch while it's running. |
 | `start_fullscreen` | `true` | Use `--windowed` to override this for one run. |
 | `always_show_name` | `true` | Keeps the small "3 EDUARDO" tag in the top-left corner. |
 | `hud_seconds` | `1.5` | How long the player bar stays up after a switch. |

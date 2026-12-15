@@ -11,10 +11,10 @@ Keys
   F / F11       full screen on / off
   Esc / Q       quit
 
-Live mode (default): all five feeds stay connected and decoded in the background,
+Eco mode (default): only the feed on screen is received; the others are disconnected,
+which keeps internet and CPU/GPU load low, and a switch takes a second or two.
+All live (Space): all five feeds stay connected and decoded in the background,
 so a switch shows the new player on the very next frame.
-Eco mode (Space): only the feed on screen is received; the others are disconnected,
-which cuts network and CPU/GPU load, and a switch takes about a second to connect.
 
 Run:  python pov_switcher.py            (uses config.json next to this file)
       python pov_switcher.py --demo     (fake feeds, to try the keys without NDI)
@@ -47,7 +47,7 @@ DEFAULT_CONFIG = {
         {"name": "Hyun-min", "source": "DESKTOP-CKSFGSB"},
     ],
     "extra_ips": "",
-    "keep_all_warm": True,
+    "keep_all_warm": False,
     "start_fullscreen": True,
     "always_show_name": True,
     "hud_seconds": 1.5,
@@ -289,7 +289,7 @@ class App:
                 raise FatalError("NDI could not start on this computer (CPU not supported?).")
             self.feeds = [NdiFeed(i, p["name"], p["source"], ndi) for i, p in enumerate(players)]
             self.finder = Finder(ndi, self.feeds, cfg.get("extra_ips", ""))
-        self.warm = bool(cfg.get("keep_all_warm", True))
+        self.warm = bool(cfg.get("keep_all_warm", False))
         for f in self.feeds:
             f.warm = self.warm
         self.toast_at = -10.0

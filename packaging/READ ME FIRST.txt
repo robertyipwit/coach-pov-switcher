@@ -10,7 +10,8 @@ Click "More info", then "Run anyway". You only need to do this once.
 KEYS
   Right / Left arrow     next / previous player
   1 - 5                  jump to a player
-  Space                  ALL LIVE (instant switching) / ECO (less internet and PC load)
+  Space                  ECO (default: less internet and PC load, switch takes 1-2 s)
+                         / ALL LIVE (instant switching, needs fast internet)
   Backspace              back to the last player you watched
   H                      keep the player bar on screen
   S                      list the video feeds the app can see
@@ -24,7 +25,8 @@ STATUS LIGHTS
 
 WATCHING FROM OUTSIDE THE FACILITY
   Start NDI Bridge in Join mode first (settings from the team), then this app.
-  On a slower connection, press Space for Eco mode.
+  The app starts in Eco mode, which suits home internet. Press Space for
+  All live only on a fast connection.
 
 IF A PLAYER SHOWS "NO SIGNAL"
   Press S to see the feed names. If a name looks different, open config.json

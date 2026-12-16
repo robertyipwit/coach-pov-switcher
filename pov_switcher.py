@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import os
 import sys
 import threading
@@ -225,23 +226,37 @@ class DemoFeed(Feed):
 
 
 # --------------------------------------------------------------------------- finder
+def _tokens(name: str) -> list[str]:
+    """Split an NDI name into its parts: 'ROBERTPC-Bridge (SATO-COMPUTAH (Screen 1))'
+    -> ['robertpc-bridge', 'sato-computah', 'screen', '1']. Windows PC names never
+    contain spaces or brackets, so a PC name is always one whole token."""
+    return [t for t in re.split(r"[\s()\[\]{}<>|:,]+", name.lower()) if t]
+
+
 def match_source(want: str, names: list[str]) -> str | None:
     """Pick the NDI source for a config entry.
 
     `want` may be a full NDI name ("SATO-COMPUTAH (Screen 1)") or just the
-    machine name ("SATO-COMPUTAH"). Machine names are matched exactly (so
-    "CAPS" will not grab "CAPSULE-PC"); if a machine sends several streams,
-    a "Screen" stream is preferred.
+    PC name ("SATO-COMPUTAH"). The PC name must appear as a whole word, so
+    "CAPS" will not grab "CAPSULE-PC", but it is found wherever NDI Bridge puts
+    it (feeds that come through a Bridge get the Bridge's name added).
+    Preference: exact name, then a "Screen" stream, then the shortest name
+    (the local feed rather than a bridged copy of it).
     """
     want_l = want.strip().lower()
+    if not want_l:
+        return None
     exact = [n for n in names if n.lower() == want_l]
     if exact:
         return exact[0]
-    by_machine = [n for n in names if n.split(" (")[0].strip().lower() == want_l]
-    if not by_machine:
+    if "(" in want_l:  # a full name was given: accept it wrapped by a Bridge
+        hits = [n for n in names if want_l in n.lower()]
+    else:
+        hits = [n for n in names if want_l in _tokens(n)]
+    if not hits:
         return None
-    by_machine.sort(key=lambda n: (0 if "screen" in n.lower() else 1, n))
-    return by_machine[0]
+    hits.sort(key=lambda n: (0 if "screen" in n.lower() else 1, len(n), n))
+    return hits[0]
 
 
 class Finder(threading.Thread):
